@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Workout Plans & Stats — FitBuddy</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+	<link rel="stylesheet" href="styles.css">
+	<script src="app.js" defer></script>
+</head>
+<body>
+	<header class="site-header container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+		<a class="brand d-inline-flex align-items-center gap-2 text-decoration-none" href="index.html"><span class="brand-mark" aria-hidden="true">🏃</span><span><span class="brand-name">FitBuddy</span><span class="brand-tagline">Move · Track · Achieve</span></span></a>
+		<div class="header-actions d-flex align-items-center gap-3">
+			<a class="header-link" href="tutorials.html">📘 Tutorials</a>
+		</div>
+	</header>
+	<main class="container py-3">
+		<header class="page-heading"><div class="eyebrow">Make a plan that fits you</div><h1>Workout plans & stats</h1></header>
+			<details class="card p-3 p-md-4 shadow-sm border-0 rounded-4" data-workout-plan>
+				<summary class="panel-heading plan-summary" id="plan-heading">Your custom plan · tap to edit</summary>
+				<div class="plan-content">
+				<div class="field mb-3"><label class="form-label" for="plan-name">Plan name</label><input class="form-control" id="plan-name" type="text" maxlength="60" value="Starter plan"></div>
+				<form data-add-exercise class="exercise-form">
+					<div class="field mb-3"><label class="form-label" for="exercise-name">Exercise</label><input class="form-control" id="exercise-name" name="exerciseName" type="text" maxlength="60" placeholder="e.g. Stretch, push-ups" required></div>
+					<div class="row g-3">
+						<div class="field col-md-6"><label class="form-label" for="duration-seconds">Time per lap (seconds)</label><input class="form-control" id="duration-seconds" name="durationSeconds" type="number" min="5" max="3600" step="1" value="30" required></div>
+						<div class="field col-md-6"><label class="form-label" for="lap-count">Number of laps</label><input class="form-control" id="lap-count" name="laps" type="number" min="1" max="50" step="1" value="1" required></div>
+					</div>
+					<button class="btn btn-outline-success" type="submit">Add exercise</button>
+				</form>
+				<h2 class="panel-heading mt-4">Plan exercises</h2>
+				<ul class="exercise-plan-list" data-exercise-list aria-label="Exercises in your plan"></ul>
+				<div class="plan-actions">
+					<button class="btn btn-outline-success" type="button" data-save-plan>Save plan</button>
+					<a class="btn btn-success" href="workout-session.html" data-start-workout>Start workout</a>
+				</div>
+				<p class="auth-message" data-plan-message aria-live="polite"></p>
+				</div>
+			</details>
+
+		<section id="progress" aria-labelledby="progress-heading">
+			<div class="section-row"><h2 id="progress-heading">Activity statistics</h2><span class="badge rounded-pill bg-success-subtle text-success-emphasis">Last 7 days</span></div>
+			<p class="activity-note" data-activity-note aria-live="polite">Step and calorie totals are sample data; completed workouts are tracked below.</p>
+			<section class="stats-strip row g-0" aria-label="Weekly activity summary">
+				<div class="stat col"><span class="stat-icon">👣</span><span class="stat-value" data-week-steps>0</span><span class="stat-label">Steps · last 7 days</span></div>
+				<div class="stat col"><span class="stat-icon">🔥</span><span class="stat-value" data-week-calories>--</span><span class="stat-label">Calories · last 7 days</span></div>
+				<div class="stat col"><span class="stat-icon">🏆</span><span class="stat-value" data-step-streak>0</span><span class="stat-label">Day streak</span></div>
+			</section>
+			<div class="card p-3 p-md-4 shadow-sm border-0 rounded-4">
+				<div class="section-row mt-0"><h2>Steps · last 7 days</h2></div>
+				<div class="chart" role="img" aria-label="Step totals for the last seven days">
+					<div class="chart-column"><div class="chart-bar" data-chart-bar></div><span class="chart-label"></span></div>
+					<div class="chart-column"><div class="chart-bar" data-chart-bar></div><span class="chart-label"></span></div>
+					<div class="chart-column"><div class="chart-bar" data-chart-bar></div><span class="chart-label"></span></div>
+					<div class="chart-column"><div class="chart-bar" data-chart-bar></div><span class="chart-label"></span></div>
+					<div class="chart-column"><div class="chart-bar" data-chart-bar></div><span class="chart-label"></span></div>
+					<div class="chart-column"><div class="chart-bar" data-chart-bar></div><span class="chart-label"></span></div>
+					<div class="chart-column"><div class="chart-bar" data-chart-bar></div><span class="chart-label"></span></div>
+				</div>
+			</div>
+			<div class="row g-3 mt-2">
+				<div class="card col-md-6 p-3 p-md-4 shadow-sm border-0 rounded-4">
+					<div class="section-row mt-0"><h2>Exercise minutes</h2><span class="badge rounded-pill bg-success-subtle text-success-emphasis" data-active-days>0 active days</span></div>
+					<div class="activity-chart" role="img" aria-label="Exercise minutes for the last seven days" data-activity-chart></div>
+				</div>
+				<div class="card col-md-6 p-3 p-md-4 shadow-sm border-0 rounded-4">
+					<div class="section-row mt-0"><h2>Workout groups</h2></div>
+					<div class="exercise-donut" data-exercise-donut><span data-exercise-donut-label>No activity yet</span></div>
+					<ul class="exercise-breakdown" data-exercise-breakdown></ul>
+				</div>
+			</div>
+			<div class="card p-3 p-md-4 shadow-sm border-0 rounded-4">
+				<div class="section-row mt-0"><h2>Recent exercise activity</h2></div>
+				<ul class="activity-list" data-activity-list></ul>
+			</div>
+		</section>
+	</main>
+	<nav class="bottom-nav" aria-label="Main navigation">
+		<a class="nav-link" href="index.html"><span>⌂</span><span>Home</span></a><a class="nav-link active" aria-current="page" href="workouts.html"><span>🏋️</span><span>Plans & Stats</span></a><a class="nav-link" href="challenges.html"><span>🏆</span><span>Rewards</span></a>
+	</nav>
+</body>
+</html>
